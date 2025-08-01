@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Starqih - Minuman Premium Berkualitas</title>
+    <style>
+        :root {
+            --primary: #006341;
+            --secondary: #d4e9e2;
+            --accent: #1e3932;
+            --text: #000000;
+            --light: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: var(--light);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--light);
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: var(--light);
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+        }
+
+        /* Products Section */
+        .products {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--accent);
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background-color: var(--secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-image {
+            height: 200px;
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.05);
+        }
+
+        .product-info {
+            padding: 1.5rem;
+        }
+
+        .product-name {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .product-desc {
+            margin-bottom: 1.5rem;
+            color: #555;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        .whatsapp-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: var(--secondary);
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .testimonial-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial-cards {
+            display: flex;
+            overflow-x: auto;
+            gap: 2rem;
+            padding: 1rem 0;
+            scroll-snap-type: x mandatory;
+        }
+
+        .testimonial-card {
+            min-width: 300px;
+            background-color: var(--light);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            scroll-snap-align: start;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial-author {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--accent);
+            color: var(--light);
+            padding: 4rem 2rem;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .footer-column h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.2rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--light);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+
+        .social-icon:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .copyright {
+            text-align: center;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: var(--light);
+                flex-direction: column;
+                align-items: center;
+                padding: 1rem 0;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .testimonial-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* WhatsApp Button Animation */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .whatsapp-btn:hover {
+            animation: pulse 1s infinite;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <a href="#" class="logo">STARQIH</a>
+            <ul class="nav-links">
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#promo">Promo</a></li>
+                <li><a href="#testimoni">Testimoni</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+            <div class="hamburger">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7d6e46bf-e8d1-407a-a336-35b1efc2ac91.png" alt="Tampilan toko Starqih modern dengan display minuman kopi dan teh di meja kayu, suasana hangat dan cozy" />
+        <div class="hero-content">
+            <h1>Nikmati Minuman Berkualitas dari Starqih</h1>
+            <p>Dibuat dengan bahan-bahan pilihan dan racikan spesial untuk pengalaman minum yang tak terlupakan</p>
+            <a href="#menu" class="btn">Lihat Menu</a>
+        </div>
+    </section>
+
+    <section class="products" id="menu">
+        <h2 class="section-title">Menu Special Starqih</h2>
+        <div class="product-grid">
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4dfe1ab9-e263-4c6f-a05a-747a43ba04d4.png" alt="Kopi Caramel Macchiato Starqih dengan lapisan karamel dan foam susu di atasnya, disajikan dalam gelas transparan" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Caramel Macchiato</h3>
+                    <p class="product-price">Rp 32.000</p>
+                    <p class="product-desc">Espresso dengan susu steamed dan sirup vanila, ditambah caramel sauce yang manis.</p>
+                    <button class="btn whatsapp-btn" onclick="orderWhatsApp('Caramel Macchiato')">
+                        <span>Beli via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/134b7c00-2d78-433e-9adb-9152cf36f2f3.png" alt="Green Tea Latte Starqih berwarna hijau muda dengan foam susu tebal di atasnya, disajikan dalam cangkir keramik putih" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Green Tea Latte</h3>
+                    <p class="product-price">Rp 28.000</p>
+                    <p class="product-desc">Matcha premium dicampur dengan susu steamed menghasilkan rasa yang nikmat dan menenangkan.</p>
+                    <button class="btn whatsapp-btn" onclick="orderWhatsApp('Green Tea Latte')">
+                        <span>Beli via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/2e3e5663-0d2c-4733-bd95-c23ff29a1f10.png" alt="Iced Americano Starqih dengan es batu bening dalam gelas tinggi, aroma kopi yang kuat" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Iced Americano</h3>
+                    <p class="product-price">Rp 25.000</p>
+                    <p class="product-desc">Espresso ganda disajikan dingin dengan es batu, cocok untuk penyuka kopi kuat.</p>
+                    <button class="btn whatsapp-btn" onclick="orderWhatsApp('Iced Americano')">
+                        <span>Beli via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/393ce74e-e69a-4f09-93e1-c3e8ada40322.png" alt="Red Velvet Latte Starqih berwarna merah muda dengan cream cheese foam, hiasan cokelat di atasnya" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Red Velvet Latte</h3>
+                    <p class="product-price">Rp 35.000</p>
+                    <p class="product-desc">Perpaduan unik rasa red velvet dengan latte yang lembut dan manis.</p>
+                    <button class="btn whatsapp-btn" onclick="orderWhatsApp('Red Velvet Latte')">
+                        <span>Beli via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/a8d2705b-ee52-44b5-a96b-907384b05329.png" alt="Chocolate Hazelnut Starqih dengan taburan potongan hazelnut dan whipped cream, disajikan dalam mug hangat" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Chocolate Hazelnut</h3>
+                    <p class="product-price">Rp 30.000</p>
+                    <p class="product-desc">Cokelat premium dengan rasa hazelnut yang nikmat, cocok dinikmati hangat atau dingin.</p>
+                    <button class="btn whatsapp-btn" onclick="orderWhatsApp('Chocolate Hazelnut')">
+                        <span>Beli via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cd1e2297-cde6-4a44-80bc-7f89e77ec4be.png" alt="Tropical Fruit Tea Starqih dengan irisan buah segar di dalamnya, warna minuman merah muda menyegarkan" />
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Tropical Fruit Tea</h3>
+                    <p class="product-price">Rp 27.000</p>
+                    <p class="product-desc">Teh buah dengan campuran buah tropis segar, menyegarkan di hari yang panas.</p>
+                    <button class="btn whatsapp-btn" onclick="orderWhatsApp('Tropical Fruit Tea')">
+                        <span>Beli via WhatsApp</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials" id="testimoni">
+        <h2 class="section-title">Apa Kata Pelanggan Kami</h2>
+        <div class="testimonial-container">
+            <div class="testimonial-cards">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Green Tea Latte-nya Starqih adalah yang terbaik yang pernah saya coba! Rasanya autentik dan tidak terlalu manis."</p>
+                    <p class="testimonial-author">- Sarah, Jakarta</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Setiap pagi saya selalu minum Caramel Macchiato dari Starqih. Rasanya konsisten enak dan pelayannya ramah."</p>
+                    <p class="testimonial-author">- Budi, Bandung</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Red Velvet Latte-nya unik dan enak banget! Tempatnya juga cozy buat nongkrong atau kerja."</p>
+                    <p class="testimonial-author">- Dian, Surabaya</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak">
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Tentang Starqih</h3>
+                <p>Starqih menyajikan minuman berkualitas tinggi dengan bahan-bahan pilihan dan racikan khusus untuk pengalaman minum yang premium.</p>
+            </div>
+            <div class="footer-column">
+                <h3>Jam Operasional</h3>
+                <ul>
+                    <li>Senin-Jumat: 07.00 - 22.00</li>
+                    <li>Sabtu-Minggu: 08.00 - 23.00</li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Hubungi Kami</h3>
+                <ul>
+                    <li>Email: info@starqih.com</li>
+                    <li>Telepon: 081992143848</li>
+                    <li>WhatsApp: 081992143848</li>
+                </ul>
+                <div class="social-links">
+                    <a href="#" class="social-icon">FB</a>
+                    <a href="#" class="social-icon">IG</a>
+                    <a href="#" class="social-icon">TW</a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2023 Starqih. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Navigation
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // WhatsApp Order Function
+        function orderWhatsApp(productName) {
+            const phoneNumber = '081992143848'; // Ganti dengan nomor WhatsApp yang sesuai
+            const message = `Halo Starqih, saya ingin memesan ${productName}. Berapa total harganya?`;
+            const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
+
